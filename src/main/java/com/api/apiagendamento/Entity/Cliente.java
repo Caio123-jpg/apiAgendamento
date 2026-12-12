@@ -16,6 +16,7 @@ import org.hibernate.validator.constraints.br.CPF;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Cliente {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
