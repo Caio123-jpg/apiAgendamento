@@ -41,4 +41,20 @@ public class Agendamento {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private StatusAgendamento statusAgendamento = StatusAgendamento.AGENDADO;
+
+    public Agendamento(
+            Cliente cliente,
+            Profissional profissional,
+            LocalDateTime inicio,
+            LocalDateTime fim
+    ) {
+        this.cliente = cliente;
+        this.profissional = profissional;
+        this.inicio = inicio;
+        this.fim = fim;
+    }
+
+    public void cancelar(){
+        this.statusAgendamento = statusAgendamento.CANCELADO;
+    }
 }
