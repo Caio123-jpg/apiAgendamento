@@ -40,7 +40,7 @@ public class AgendamentoService {
                 .orElseThrow(() ->
         new EntityNotFoundException("Cliente não encontrado."));
 
-        Profissional profissional = profissionalRepository.findById(dto.idProfissonal())
+        Profissional profissional = profissionalRepository.findById(dto.idProfissional())
                 .orElseThrow(() ->
                         new EntityNotFoundException("Profissional não encontrado."));
 
@@ -79,9 +79,17 @@ public class AgendamentoService {
             );
         }
 
-        if (!agendamento.getInicio().isAfter(LocalDateTime.now())) {
+        LocalDateTime agora = LocalDateTime.now();
+
+        if (!agendamento.getInicio().isAfter(agora)) {
             throw new IllegalStateException(
                     "Não é possível cancelar um atendimento que já começou."
+            );
+        }
+
+        if (agendamento.getInicio().isBefore(agora.plusHours(24))) {
+            throw new IllegalStateException(
+                    "O cancelamento deve ser realizado com pelo menos 24 horas de antecedência."
             );
         }
 
@@ -113,6 +121,12 @@ public class AgendamentoService {
             );
         }
 
+        if (!inicio.toLocalDate().equals(fim.toLocalDate())) {
+            throw new IllegalArgumentException(
+                    "O atendimento deve começar e terminar no mesmo dia."
+            );
+        }
+
         if (inicio.toLocalTime().isBefore(horarioAbertura)) {
             throw new IllegalArgumentException(
                     "Os atendimentos começam a partir das 08:00."
@@ -134,12 +148,18 @@ public class AgendamentoService {
         }
     }
 
-    private void validarAntecedencia(LocalDateTime inicio){
-        LocalDateTime limite = LocalDateTime.now().plusHours(24);
+    private void validarAntecedencia(LocalDateTime inicio) {
+        LocalDateTime agora = LocalDateTime.now();
 
-        if (inicio.isBefore(limite)){
+        if (!inicio.isAfter(agora)) {
             throw new IllegalArgumentException(
-                    "O agendamento deve ser realizado com pelo menos 24 horas de antecedência!"
+                    "Não é possível agendar um atendimento no passado."
+            );
+        }
+
+        if (inicio.isBefore(agora.plusHours(24))) {
+            throw new IllegalArgumentException(
+                    "O agendamento deve ser realizado com pelo menos 24 horas de antecedência."
             );
         }
     }

@@ -55,6 +55,6 @@ public class Agendamento {
     }
 
     public void cancelar(){
-        this.statusAgendamento = statusAgendamento.CANCELADO;
+        this.statusAgendamento = StatusAgendamento.CANCELADO;
     }
 }

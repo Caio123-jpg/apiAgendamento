@@ -1,8 +1,7 @@
 package com.api.apiagendamento.DTO.agendamento;
 
-import com.api.apiagendamento.Entity.StatusAgendamento;
 import jakarta.validation.constraints.NotNull;
-import org.springframework.cglib.core.Local;
+import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDateTime;
 
@@ -15,9 +14,11 @@ public record AgendamentoRequestDTO(
         LocalDateTime fim,
 
         @NotNull(message = "Informe o cliente!")
+        @Positive(message = "O ID do cliente deve ser positivo.")
         Long idCliente,
 
         @NotNull(message = "Informe o profissional!")
-        Long idProfissonal
+        @Positive(message = "O ID do profissional deve ser positivo.")
+        Long idProfissional
 ) {
 }
