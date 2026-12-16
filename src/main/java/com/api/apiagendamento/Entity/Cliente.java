@@ -11,6 +11,8 @@ import lombok.Setter;
 import org.hibernate.validator.constraints.UniqueElements;
 import org.hibernate.validator.constraints.br.CPF;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name =  "Cliente")
 @Getter
@@ -30,4 +32,13 @@ public class Cliente {
     @Column(name =  "CPF", nullable = false, unique = true, length = 14)
     private String cpf;
 
+    public Cliente(String nome, String cpf) {
+        this.nome = nome;
+        this.cpf = cpf;
+    }
+
+    public void atualizarDados(String nome, String cpf){
+        this.nome = nome;
+        this.cpf = cpf;
+    }
 }
