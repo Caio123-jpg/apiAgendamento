@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Repository
 public interface AgendamentoRepository
@@ -29,5 +30,13 @@ public interface AgendamentoRepository
             StatusAgendamento status,
             LocalDateTime novoFim,
             LocalDateTime novoInicio
+    );
+
+    boolean existsByCliente_Id(
+            Long clienteId
+    );
+
+    boolean existsByProfissional_Id(
+            Long profissionalId
     );
 }
