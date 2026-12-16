@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.internal.util.StringHelper;
 
 @Entity
 @Table(name =  "Profissional")
@@ -26,4 +27,14 @@ public class Profissional {
     @NotBlank(message = "Informe a sua profissão!")
     @Column(name =  "tipo_profissional", nullable = false, length = 120)
     private String tipoProfissional;
+
+    public Profissional(String nome, String tipoProfissional){
+        this.nome = nome;
+        this.tipoProfissional = tipoProfissional;
+    }
+
+    public void atualizarDados(String nome, String tipoProfissional){
+        this.nome = nome;
+        this.tipoProfissional = tipoProfissional;
+    }
 }
