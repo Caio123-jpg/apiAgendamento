@@ -45,12 +45,6 @@ O `DELETE` de agendamentos representa cancelamento lógico: não remove o regist
 
 Os controllers retornam `201 Created` ao cadastrar e `204 No Content` ao excluir/cancelar. As exceções são convertidas pelo tratamento global: entidade inexistente em `404`, argumentos inválidos em `400`, conflitos de estado ou integridade em `409` e erros de validação dos DTOs em `400`.
 
-## Executar localmente
-
-Requisitos: Java 17 ou superior e um banco de dados SQL comum.
-
-O Hibernate está configurado para atualizar o schema (`ddl-auto=update`). Para os testes, `src/test/resources/application.properties` substitui a conexão por H2 em memória e recria o schema a cada execução.
-
 ## Escopo atual
 
 O cadastro de profissionais ainda não verifica duplicidade; isso foi deixado para uma etapa futura. Não há autenticação, autorização, pagamentos ou cobrança por cancelamento tardio. Neste momento, o cancelamento fora do prazo é bloqueado.
