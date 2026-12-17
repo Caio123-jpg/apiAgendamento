@@ -2,6 +2,7 @@ package com.api.apiagendamento.Service;
 
 import com.api.apiagendamento.DTO.agendamento.AgendamentoRequestDTO;
 import com.api.apiagendamento.DTO.agendamento.AgendamentoResponseDTO;
+import com.api.apiagendamento.DTO.cliente.ClienteResponseDTO;
 import com.api.apiagendamento.Entity.Agendamento;
 import com.api.apiagendamento.Entity.Cliente;
 import com.api.apiagendamento.Entity.Profissional;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -63,6 +65,15 @@ public class AgendamentoService {
         Agendamento salvo = agendamentoRepository.save(agendamento);
 
         return new AgendamentoResponseDTO(salvo);
+    }
+
+    @Transactional
+    public List<AgendamentoResponseDTO> listarAgendamentos(){
+
+        return agendamentoRepository.findAll()
+                .stream()
+                .map(AgendamentoResponseDTO::new)
+                .toList();
     }
 
     @Transactional
